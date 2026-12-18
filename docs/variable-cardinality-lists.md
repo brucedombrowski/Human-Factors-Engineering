@@ -1,6 +1,6 @@
 # Variable-Cardinality Lists
 
-**The problem** (recurring; formalized 2026-07-29 from KuIP_Analyzer):
+**The problem** (recurring; formalized 2026-07-29 from an analyst dashboard):
 a cell or finding must show "which items" when the count can be 0, 3, 20,
 100, or 1000 — all in the same column on the same page. Ad-hoc solutions
 break down at some cardinality and trigger user-feedback loops. This rule
@@ -40,7 +40,7 @@ and belongs in a view with filtering — the link IS the display.
 
 - The drill-through target should accept a filter parameter
   (`view.html?q=<item>`) so the link lands pre-filtered — see
-  KuIP_Analyzer's Data Entry view `?q=` pattern.
+  an analyst dashboard's Data Entry view `?q=` pattern.
 - Tooltips may carry up to ~40 names as a convenience but NEVER as the
   only path to the full list (tooltips don't print, don't copy, and are
   invisible on touch).
@@ -51,7 +51,7 @@ and belongs in a view with filtering — the link IS the display.
 ## Anti-patterns
 
 - Full inline dump at any size (a 200-name cell destroys the table).
-- Silent `[:N]` caps (violates invariant 3 — KuIP_Analyzer shipped one in
+- Silent `[:N]` caps (violates invariant 3 — an analyst dashboard shipped one in
   a tooltip on 2026-07-28; found by writing this doc).
 - "Show all" that renders 1000 DOM rows inline instead of linking to the
   filtered view.
